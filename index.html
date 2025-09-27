@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sổ Tay Lâm Sàng Về Đẻ Khó (Dystocia)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8; /* A light, clinical blue-gray */
+        }
+        .gradient-text {
+            background: linear-gradient(45deg, #0ea5e9, #6366f1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .pulse {
+            animation: pulse-animation 2s infinite;
+        }
+        @keyframes pulse-animation {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Card flip effect */
+        .flip-card {
+            background-color: transparent;
+            perspective: 1000px;
+            min-height: 200px; /* Ensure card has height */
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+            border-radius: 0.75rem;
+        }
+        .flip-card.is-flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden; /* Safari */
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            border-radius: 0.75rem;
+            background-color: white;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+            padding: 1.5rem;
+            overflow-y: auto;
+        }
+        .flip-card-front {
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+        }
+        
+        /* On-scroll fade-in effect */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Custom scrollbar for card back */
+        .flip-card-back::-webkit-scrollbar {
+            width: 8px;
+        }
+        .flip-card-back::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        .flip-card-back::-webkit-scrollbar-thumb {
+            background: #a5b4fc; /* Indigo-300 */
+            border-radius: 10px;
+        }
+        .flip-card-back::-webkit-scrollbar-thumb:hover {
+            background: #818cf8; /* Indigo-400 */
+        }
+
+        /* Watermark */
+        .watermark {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-30deg);
+            font-size: 8vw; /* Responsive font size */
+            font-weight: 800; /* Extra bold */
+            color: rgba(156, 163, 175, 0.1); /* Gray-400 with low opacity */
+            pointer-events: none; /* Make it non-interactive */
+            user-select: none; /* Prevent text selection */
+            z-index: 1000;
+        }
+
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <!-- Watermark -->
+    <div class="watermark">TEAMDRCAT</div>
+
+    <!-- Header Section -->
+    <header class="text-center py-12 px-4 bg-white shadow-lg">
+        <div class="max-w-4xl mx-auto">
+            <div class="flex justify-center items-center gap-4 mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" fill="#6366f1" viewBox="0 0 256 256" class="pulse"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64.28-98.3-40-32A8,8,0,0,0,144,88v24.59l-26.43-17.62a8,8,0,0,0-9.14,0L82.43,112.59,65.32,100.3a8,8,0,0,0-9.64,13.4l24,18A8,8,0,0,0,88,132v.59l25.32-16.88,28.25,18.83A8.06,8.06,0,0,0,144,136a8,8,0,0,0,8-8V104.59l32.28,25.83a8,8,0,0,0,9.44-13.12Z"></path></svg>
+                <h1 class="text-4xl md:text-6xl font-extrabold gradient-text">Cẩm Nang Về ĐẺ KHÓ</h1>
+            </div>
+            <p class="text-lg md:text-xl text-slate-600 mt-2">Phân tích chi tiết dựa trên 3 Yếu tố (3P's) và các Biến chứng Sản khoa</p>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 bg-white/80 backdrop-blur-sm z-10 shadow-md">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex justify-center items-center space-x-2 sm:space-x-4 md:space-x-8 py-4 overflow-x-auto">
+                <a href="#power" class="nav-link text-sm md:text-base font-semibold text-slate-600 hover:text-indigo-600 transition-colors whitespace-nowrap">1. Lực Đẩy (Power)</a>
+                <a href="#passenger" class="nav-link text-sm md:text-base font-semibold text-slate-600 hover:text-indigo-600 transition-colors whitespace-nowrap">2. Thai Nhi (Passenger)</a>
+                <a href="#passage" class="nav-link text-sm md:text-base font-semibold text-slate-600 hover:text-indigo-600 transition-colors whitespace-nowrap">3. Đường Đi (Passage)</a>
+                <a href="#complications" class="nav-link text-sm md:text-base font-semibold text-slate-600 hover:text-indigo-600 transition-colors whitespace-nowrap">4. Biến Chứng & Tình Huống Đặc Biệt</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 py-12">
+        
+        <!-- Section 1: Power -->
+        <section id="power" class="mb-16 fade-in-section">
+            <h2 class="text-3xl font-bold mb-8 text-center gradient-text">PHẦN 1: BẤT THƯỜNG VỀ LỰC ĐẨY (POWER)</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                             <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" class="text-indigo-400 mb-3" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z"></path></svg>
+                            <h3 class="text-xl font-bold text-indigo-700">Giai đoạn Tiềm tàng Kéo dài</h3>
+                            <p class="text-sm text-slate-500 mt-2">(Nhấn để xem chi tiết)</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4 class="font-bold text-lg mb-2 text-indigo-700">Định nghĩa & Sinh lý bệnh</h4>
+                            <p class="text-sm mb-3">Giai đoạn 1, pha tiềm tàng >20h (con so) hoặc >14h (con rạ). Nguyên nhân chính là cơn co tử cung không hiệu quả, chưa đủ để làm CTC chín muồi và chuyển sang pha hoạt động (mở >6cm).</p>
+                            <h4 class="font-bold text-lg mb-2 text-indigo-700">Chẩn đoán</h4>
+                            <ul class="list-disc list-inside text-sm mb-3 space-y-1">
+                                <li>CTC mở <6cm sau thời gian dài.</li>
+                                <li>Cơn co không đều, thưa, yếu, không tăng tiến.</li>
+                                <li>Sản phụ mệt mỏi, lo lắng, mất ngủ.</li>
+                            </ul>
+                            <h4 class="font-bold text-lg mb-2 text-indigo-700">Xử trí</h4>
+                            <p class="text-sm mb-3 font-semibold text-green-700">Ưu tiên: Nghỉ ngơi trị liệu (Therapeutic Rest) với thuốc giảm đau an thần (ví dụ: Morphine). Biện pháp này giúp sản phụ nghỉ ngơi; sau đó 50% sẽ vào pha hoạt động, 15% ngừng co (chuyển dạ giả).</p>
+                             <h4 class="font-bold text-lg mb-2 text-indigo-700">Biến chứng & Nguy cơ</h4>
+                            <p class="text-sm mb-3"><strong class="text-red-600">Mẹ:</strong> Kiệt sức, tăng nguy cơ mổ lấy thai do chẩn đoán nhầm thành "chuyển dạ đình trệ". <br><strong class="text-blue-600">Con:</strong> Ít ảnh hưởng trực tiếp nếu tim thai tốt. <br><strong>Nguy cơ:</strong> Con so, CTC chưa chín muồi (Bishop <6), gây tê sớm.</p>
+                        </div>
+                    </div>
+                </div>
+                 <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" class="text-sky-400 mb-3" viewBox="0 0 256 256"><path d="M231.22,174.68,145.32,38.78a24,24,0,0,0-41.5,1.77L24.78,176.45a23.94,23.94,0,0,0,20.75,35.55H210.47a23.94,23.94,0,0,0,20.75-35.55ZM124.57,109.1,144,136H112Zm-1.42,39.8H133.85l40,64H83.15Z"></path></svg>
+                            <h3 class="text-xl font-bold text-sky-700">Rối loạn co bóp nhược tính</h3>
+                            <p class="text-sm text-slate-500 mt-2">(Nhấn để xem chi tiết)</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4 class="font-bold text-lg mb-2 text-sky-700">Định nghĩa & Sinh lý bệnh</h4>
+                            <p class="text-sm mb-3">Trong pha hoạt động (CTC ≥6cm), cơn co không đủ tần số hoặc cường độ (<200 MVUs) để làm CTC tiến triển. Dẫn đến Kéo dài (Protraction) hoặc Ngừng tiến triển (Arrest).</p>
+                            <h4 class="font-bold text-lg mb-2 text-sky-700">Chẩn đoán</h4>
+                             <ul class="list-disc list-inside text-sm mb-3 space-y-1">
+                                <li><strong>Protraction:</strong> Tốc độ mở CTC <1-2 cm/giờ.</li>
+                                <li><strong>Arrest (ACOG):</strong> CTC không đổi trong ≥4h với cơn co đủ (≥200 MVUs) hoặc ≥6h với cơn co không đủ.</li>
+                                <li>Biểu đồ chuyển dạ lệch phải.</li>
+                            </ul>
+                            <h4 class="font-bold text-lg mb-2 text-sky-700">Xử trí</h4>
+                            <p class="text-sm mb-3 font-semibold text-green-700">Luôn loại trừ CPD trước tiên. Sau đó: Bấm ối (nếu còn) và Tăng co bằng Oxytocin.</p>
+                             <h4 class="font-bold text-lg mb-2 text-sky-700">Biến chứng & Nguy cơ</h4>
+                            <p class="text-sm mb-3"><strong class="text-red-600">Mẹ:</strong> Kiệt sức, nhiễm trùng ối, băng huyết do đờ tử cung. <br><strong class="text-blue-600">Con:</strong> Suy thai, nhiễm trùng. <br><strong>Nguy cơ:</strong> Đa thai, đa ối, béo phì, con rạ đẻ nhiều lần, gây tê ngoài màng cứng.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                           <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" class="text-red-400 mb-3" viewBox="0 0 256 256"><path d="M236.8,188.07,148.9,36.21a24,24,0,0,0-41.8,0L19.2,188.07a24,24,0,0,0,20.9,35.93H215.9a24,24,0,0,0,20.9-35.93ZM128,144a12,12,0,1,1,12-12A12,12,0,0,1,128,144Zm0-36a12,12,0,0,1-12-12v-8a12,12,0,0,1,24,0v8A12,12,0,0,1,128,108Z"></path></svg>
+                            <h3 class="text-xl font-bold text-red-700">Rối loạn co bóp cường tính</h3>
+                            <p class="text-sm text-slate-500 mt-2">(Nhấn để xem chi tiết)</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4 class="font-bold text-lg mb-2 text-red-700">Định nghĩa & Sinh lý bệnh</h4>
+                            <p class="text-sm mb-3">Tachysystole (>5 cơn co/10 phút) hoặc cơn co không đồng bộ, trương lực cơ bản tăng. Gây đau đớn nhưng không hiệu quả xóa mở CTC, cản trở tưới máu tử cung-nhau.</p>
+                            <h4 class="font-bold text-lg mb-2 text-red-700">Chẩn đoán</h4>
+                             <ul class="list-disc list-inside text-sm mb-3 space-y-1">
+                                <li>Sản phụ đau dữ dội, vật vã, không có khoảng nghỉ.</li>
+                                <li>Monitoring: cơn co mau, san sát, trương lực cơ bản >20-25 mmHg.</li>
+                                <li>CTC không tiến triển, có thể phù nề.</li>
+                            </ul>
+                            <h4 class="font-bold text-lg mb-2 text-red-700">Xử trí</h4>
+                            <p class="text-sm mb-3 font-semibold text-green-700">Ngừng oxytocin. Hồi sức thai trong tử cung (nằm nghiêng, O2, IV fluids). Giảm đau hiệu quả (gây tê ngoài màng cứng). Thuốc giảm co (Terbutaline) nếu suy thai.</p>
+                             <h4 class="font-bold text-lg mb-2 text-red-700">Biến chứng & Nguy cơ</h4>
+                            <p class="text-sm mb-3"><strong class="text-red-600">Mẹ:</strong> Vỡ tử cung nếu có tắc nghẽn. <br><strong class="text-blue-600">Con:</strong> Suy thai cấp do giảm tưới máu. <br><strong>Nguy cơ:</strong> Lạm dụng Oxytocin, rau bong non, CPD.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" class="text-amber-500 mb-3" viewBox="0 0 256 256"><path d="M239.87,108.32,152,44.32a16,16,0,0,0-21.54,4L89.75,108,44.32,80.32a16,16,0,0,0-23,19.36L56,156,16.32,183.68a16,16,0,0,0,11.52,28h72.84l4.48,40.32a16,16,0,0,0,31.7,0L141.33,212h72.84a16,16,0,0,0,11.52-28L184,156l34.63-56.32A16,16,0,0,0,239.87,108.32Z"></path></svg>
+                            <h3 class="text-xl font-bold text-amber-700">Chuyển dạ nhanh</h3>
+                            <p class="text-sm text-slate-500 mt-2">(Nhấn để xem chi tiết)</p>
+                        </div>
+                        <div class="flip-card-back">
+                             <h4 class="font-bold text-lg mb-2 text-amber-700">Định nghĩa & Sinh lý bệnh</h4>
+                            <p class="text-sm mb-3">Toàn bộ quá trình chuyển dạ (từ khi bắt đầu đến khi sinh) diễn ra dưới 3 giờ. Thường do cơn co cường tính và đường sinh dục ít cản trở.</p>
+                            <h4 class="font-bold text-lg mb-2 text-amber-700">Chẩn đoán</h4>
+                             <ul class="list-disc list-inside text-sm mb-3 space-y-1">
+                                <li>Tốc độ mở CTC >5 cm/giờ (con so) hoặc >10 cm/giờ (con rạ).</li>
+                                <li>Sổ thai nhanh, không kiểm soát.</li>
+                            </ul>
+                            <h4 class="font-bold text-lg mb-2 text-amber-700">Xử trí</h4>
+                            <p class="text-sm mb-3 font-semibold text-green-700">Không cố gắng làm chậm lại. Hỗ trợ sản phụ, chuẩn bị đỡ đẻ, sẵn sàng xử trí các biến chứng.</p>
+                             <h4 class="font-bold text-lg mb-2 text-amber-700">Biến chứng & Nguy cơ</h4>
+                            <p class="text-sm mb-3"><strong class="text-red-600">Mẹ:</strong> Rách rộng đường sinh dục (CTC, TSM), lộn tử cung, băng huyết. <br><strong class="text-blue-600">Con:</strong> Sang chấn (xuất huyết nội sọ), ngạt do cơn co dồn dập. <br><strong>Nguy cơ:</strong> Con rạ đẻ nhiều lần (Grand multiparity).</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Section 2: Passenger -->
+        <section id="passenger" class="mb-16 fade-in-section">
+            <h2 class="text-3xl font-bold mb-8 text-center gradient-text">PHẦN 2: BẤT THƯỜNG VỀ THAI NHI (PASSENGER)</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                 <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" class="text-cyan-500 mb-3" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm-8-80V95.83l24.42-24.41a8,8,0,0,0-11.32-11.32L108.69,84.51a8,8,0,0,0,0,11.32L132.05,120H96a8,8,0,0,0,0,16h40v40a8,8,0,0,0,16,0V144h24.17l24.41,24.42a8,8,0,0,0,11.32-11.32L177.49,132.69a8,8,0,0,0-11.32,0L141.76,157a8,8,0,0,0-11.33-11.33L153.8,122.3a8,8,0,0,0,0-11.32L129.37,86.51A8,8,0,0,0,120,95.83V136Z"></path></svg>
+                            <h3 class="text-xl font-bold text-cyan-700">Ngôi Chỏm - Chẩm Sau (OP)</h3>
+                            <p class="text-sm text-slate-500 mt-2">(Nhấn để xem chi tiết)</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4 class="font-bold text-lg mb-2 text-cyan-700">Định nghĩa & Sinh lý bệnh</h4>
+                            <p class="text-sm mb-3">Chẩm thai hướng về phía sau. Đầu kém cúi, trình diện đường kính Chẩm-Trán (11.5 cm) thay vì Hạ chẩm-Thóp trước (9.5 cm), cản trở sự lọt và xoay.</p>
+                             <h4 class="font-bold text-lg mb-2 text-cyan-700">Xử trí</h4>
+                             <ul class="list-disc list-inside text-sm mb-3 space-y-1">
+                                <li>Thay đổi tư thế mẹ (quỳ 4 chi, lunge).</li>
+                                <li>Nếu đình trệ: Tăng co Oxytocin (nếu cơn co yếu), Xoay ngôi bằng tay hoặc forceps (Kielland), hoặc Mổ lấy thai.</li>
+                             </ul>
+                             <h4 class="font-bold text-lg mb-2 text-cyan-700">Biến chứng & Nguy cơ</h4>
+                            <p class="text-sm mb-3"><strong class="text-red-600">Mẹ:</strong> Chuyển dạ kéo dài, đau lưng, rách TSM độ 3-4 cao, tăng nguy cơ sinh dụng cụ/mổ. <br><strong class="text-blue-600">Con:</strong> Sang chấn. <br><strong>Nguy cơ:</strong> Khung chậu dạng Android/Anthropoid, con so.</p>
+                        </div>
+                    </div>
+                </div>
+                 <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                           <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" class="text-rose-500 mb-3" viewBox="0 0 256 256"><path d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128ZM156,100a12,12,0,1,0-12-12A12,12,0,0,0,156,100ZM99.85,88a12,12,0,1,0,12,12A12,12,0,0,0,99.85,88ZM128,152c-22.33,0-42,11.4-52.6,29a8,8,0,0,0,13.2,8C96.2,176.66,110.87,168,128,168s31.8,8.66,39.4,21a8,8,0,0,0,13.2-8C170,163.4,150.33,152,128,152Z"></path></svg>
+                            <h3 class="text-xl font-bold text-rose-700">Ngôi Mặt (Face)</h3>
+                            <p class="text-sm text-slate-500 mt-2">(Nhấn để xem chi tiết)</p>
+                        </div>
+                        <div class="flip-card-back">
+                           <h4 class="font-bold text-lg mb-2 text-rose-700">Định nghĩa & Sinh lý bệnh</h4>
+                            <p class="text-sm mb-3">Đầu ngửa hoàn toàn, cằm (mentum) là mốc. Đường kính lọt là Hạ cằm-Thóp trước (9.5 cm).</p>
+                             <h4 class="font-bold text-lg mb-2 text-rose-700">Xử trí</h4>
+                            <p class="text-sm mb-3"><strong class="text-green-700">Cằm trước (Mentum Anterior):</strong> Có thể sinh thường. <br><strong class="font-bold text-red-700">Cằm sau (Mentum Posterior):</strong> KHÔNG có cơ chế đẻ do cổ không thể vươn qua xương cùng. MỔ LẤY THAI TUYỆT ĐỐI.</p>
+                             <h4 class="font-bold text-lg mb-2 text-rose-700">Lưu ý</h4>
+                            <p class="text-sm mb-3"><strong class="text-red-700">Chống chỉ định tuyệt đối:</strong> Giác hút, Forceps (trừ forceps Piper cho đầu hậu ngôi mông).</p>
+                        </div>
+                    </div>
+                </div>
+                 <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" class="text-orange-500 mb-3" viewBox="0 0 256 256"><path d="M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32Zm0,176H48V48H208V208ZM176,96a48,48,0,0,1-96,0,8,8,0,0,1,16,0,32,32,0,0,0,64,0,8,8,0,0,1,16,0Z"></path></svg>
+                            <h3 class="text-xl font-bold text-orange-700">Ngôi Trán (Brow)</h3>
+                            <p class="text-sm text-slate-500 mt-2">(Nhấn để xem chi tiết)</p>
+                        </div>
+                        <div class="flip-card-back">
+                           <h4 class="font-bold text-lg mb-2 text-orange-700">Định nghĩa & Sinh lý bệnh</h4>
+                            <p class="text-sm mb-3">Đầu ở tư thế trung gian, trình diện đường kính lớn nhất <strong>Thượng chẩm-Cằm (13.5 cm)</strong>, lớn hơn mọi đường kính của khung chậu.</p>
+                             <h4 class="font-bold text-lg mb-2 text-orange-700">Xử trí</h4>
+                            <p class="text-sm mb-3 font-bold text-red-700">Ngôi trán bền vững KHÔNG có cơ chế đẻ. MỔ LẤY THAI TUYỆT ĐỐI. Có thể theo dõi nếu là ngôi không bền vững, hy vọng tự cúi/ngửa thành ngôi chỏm/mặt.</p>
+                             <h4 class="font-bold text-lg mb-2 text-orange-700">Biến chứng</h4>
+                            <p class="text-sm mb-3"><strong class="text-red-600">Mẹ:</strong> Vỡ tử cung nếu cố sinh thường. <br><strong class="text-blue-600">Con:</strong> Sang chấn sọ não, bướu huyết thanh lớn ở trán.</p>
+                        </div>
+                    </div>
+                </div>
+                 <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" class="text-purple-500 mb-3" viewBox="0 0 256 256"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,16V77.6L143.2,128,216,178.4V200H40V178.4L112.8,128,40,77.6V56Z"></path></svg>
+                            <h3 class="text-xl font-bold text-purple-700">Ngôi Vai (Transverse Lie)</h3>
+                             <p class="text-sm text-slate-500 mt-2">(Nhấn để xem chi tiết)</p>
+                        </div>
+                        <div class="flip-card-back">
+                           <h4 class="font-bold text-lg mb-2 text-purple-700">Định nghĩa & Sinh lý bệnh</h4>
+                            <p class="text-sm mb-3">Trục thai vuông góc trục tử cung. Là một dạng chuyển dạ tắc nghẽn.</p>
+                             <h4 class="font-bold text-lg mb-2 text-purple-700">Xử trí</h4>
+                            <p class="text-sm mb-3 font-bold text-red-700">KHÔNG có cơ chế đẻ. MỔ LẤY THAI TUYỆT ĐỐI. Chống chỉ định xoay thai ngoài khi đã vào chuyển dạ/vỡ ối.</p>
+                             <h4 class="font-bold text-lg mb-2 text-purple-700">Biến chứng</h4>
+                            <p class="text-sm mb-3"><strong class="text-red-600">Mẹ:</strong> Vỡ tử cung (do "ngôi vai bị bỏ quên"). <br><strong class="text-blue-600">Con:</strong> Sa dây rốn, sa chi, suy thai, tử vong.</p>
+                        </div>
+                    </div>
+                </div>
+                 <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" class="text-lime-500 mb-3" viewBox="0 0 256 256"><path d="M232,128A104,104,0,1,1,67.12,39.29a8,8,0,0,1,9.76,12.48,88.1,88.1,0,1,0,98.24,0,8,8,0,1,1,9.76-12.48A104.11,104.11,0,0,1,232,128Zm-80-40a12,12,0,1,0-12-12A12,12,0,0,0,152,88Zm-64,0a12,12,0,1,0-12-12A12,12,0,0,0,88,88Zm40,40a40,40,0,0,0-36.25,24H76a8,8,0,0,0,0,16h10.33A39.77,39.77,0,0,0,128,184a39.77,39.77,0,0,0,41.67-16H180a8,8,0,0,0,0-16h-15.75A40,40,0,0,0,128,128Z"></path></svg>
+                            <h3 class="text-xl font-bold text-lime-700">Thai to (Macrosomia)</h3>
+                            <p class="text-sm text-slate-500 mt-2">(Nhấn để xem chi tiết)</p>
+                        </div>
+                        <div class="flip-card-back">
+                             <h4 class="font-bold text-lg mb-2 text-lime-700">Định nghĩa & Sinh lý bệnh</h4>
+                            <p class="text-sm mb-3">EFW >4000g hoặc >4500g. Mẹ ĐTĐ gây thai to không đối xứng (vai to hơn đầu), tăng nguy cơ kẹt vai.</p>
+                             <h4 class="font-bold text-lg mb-2 text-lime-700">Xử trí</h4>
+                            <p class="text-sm mb-3 font-semibold text-green-700">Tư vấn mổ lấy thai chủ động nếu EFW ≥4500g (mẹ ĐTĐ) hoặc ≥5000g (mẹ không ĐTĐ). Cảnh giác cao độ với kẹt vai trong mọi cuộc sinh thai to.</p>
+                             <h4 class="font-bold text-lg mb-2 text-lime-700">Biến chứng</h4>
+                            <p class="text-sm mb-3"><strong class="text-red-600">Mẹ:</strong> Băng huyết do đờ tử cung, rách TSM độ 3-4. <br><strong class="text-blue-600">Con:</strong> Kẹt vai, ngạt, sang chấn.</p>
+                        </div>
+                    </div>
+                </div>
+                 <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front bg-red-100 border-red-500 border-2">
+                           <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" class="text-red-600 mb-3" viewBox="0 0 256 256"><path d="M229.66,112,184,142.1,170.1,68.34a16,16,0,0,0-31.11-8.68L128,85.12,117,60.34a16,16,0,0,0-31.11,8.68L72,142.1,26.34,112a8,8,0,0,0-10.7,9.15l32.25,80.63a8,8,0,0,0,15.11,0L84.8,154.55,108,216a16,16,0,0,0,31.12-8.68l11-44,11,44a16,16,0,0,0,31.12,8.68l23.23-61.45,21.79,47.23a8,8,0,0,0,15.11,0l32.25-80.63A8,8,0,0,0,229.66,112Z"></path></svg>
+                            <h3 class="text-2xl font-extrabold text-red-800">CẤP CỨU: Kẹt vai</h3>
+                            <p class="text-sm text-slate-600 mt-2">(Nhấn để xem chi tiết)</p>
+                        </div>
+                        <div class="flip-card-back">
+                             <h4 class="font-bold text-lg mb-2 text-red-700">Định nghĩa & Sinh lý bệnh</h4>
+                            <p class="text-sm mb-3">Đầu đã sổ nhưng vai trước bị kẹt sau xương mu.</p>
+                             <h4 class="font-bold text-lg mb-2 text-red-700">Chẩn đoán</h4>
+                            <p class="text-sm mb-3 font-semibold text-red-700">"Dấu hiệu đầu rùa" (Turtle sign).</p>
+                             <h4 class="font-bold text-lg mb-2 text-red-700">Xử trí (Mnemonic: HELPERR)</h4>
+                             <ul class="list-disc list-inside text-sm mb-3 space-y-1">
+                                <li><strong>H</strong>elp: Gọi giúp đỡ (sản, sơ sinh, gây mê).</li>
+                                <li><strong>E</strong>pisiotomy: Cân nhắc cắt TSM để tạo không gian.</li>
+                                <li><strong>L</strong>egs: Thủ thuật <strong>McRoberts</strong> (gập đùi).</li>
+                                <li><strong>P</strong>ressure: Ấn trên mu.</li>
+                                <li><strong>E</strong>nter maneuvers: Các thủ thuật xoay vai trong (Rubin II, Woods' Screw).</li>
+                                <li><strong>R</strong>emove posterior arm: Sổ vai sau.</li>
+                                <li><strong>R</strong>oll patient: Lật bệnh nhân sang tư thế 4 chi (Gaskin).</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section 3: Passage -->
+        <section id="passage" class="mb-16 fade-in-section">
+            <h2 class="text-3xl font-bold mb-8 text-center gradient-text">PHẦN 3: BẤT THƯỜNG VỀ ĐƯỜNG ĐI (PASSAGE)</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Cards for Passage section -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" class="text-teal-500 mb-3" viewBox="0 0 256 256"><path d="M144,32V50.41a80,80,0,0,1,0,155.18V224a8,8,0,0,1-16,0V205.59a80,80,0,0,1,0-155.18V32a8,8,0,0,1,16,0ZM128,192a64,64,0,1,0-64-64A64.07,64.07,0,0,0,128,192Z"></path></svg>
+                            <h3 class="text-xl font-bold text-teal-700">Khung chậu hẹp các Eo</h3>
+                            <p class="text-sm text-slate-500 mt-2">(Nhấn để xem chi tiết)</p>
+                        </div>
+                        <div class="flip-card-back">
+                             <h4 class="font-bold text-lg mb-2 text-teal-700">Hẹp Eo Trên</h4>
+                            <p class="text-sm mb-3"><strong>Dấu hiệu:</strong> Ngôi không lọt (vị trí cao). <br> <strong>Chẩn đoán:</strong> Đo đường kính nhô-hạ vệ (<11.5cm). <br> <strong>Xử trí:</strong> Nghiệm pháp lọt hoặc Mổ lấy thai.</p>
+                             <h4 class="font-bold text-lg mb-2 text-teal-700">Hẹp Eo Giữa</h4>
+                            <p class="text-sm mb-3"><strong>Dấu hiệu:</strong> Ngừng lọt ngang sâu (vị trí 0). <br> <strong>Chẩn đoán:</strong> Đường kính lưỡng gai hông (<8cm), gai hông nhọn. <br> <strong>Xử trí:</strong> Mổ lấy thai.</p>
+                            <h4 class="font-bold text-lg mb-2 text-teal-700">Hẹp Eo Dưới</h4>
+                            <p class="text-sm mb-3"><strong>Dấu hiệu:</strong> Ngôi không sổ dù đã lọt thấp (+3, +4). <br> <strong>Chẩn đoán:</strong> Đường kính lưỡng ụ ngồi (<8cm). <br> <strong>Xử trí:</strong> Mổ lấy thai.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" class="text-fuchsia-500 mb-3" viewBox="0 0 256 256"><path d="M184,80H160V56a24,24,0,0,0-48,0V80H88a32,32,0,0,0-32,32v88a32,32,0,0,0,32,32H184a32,32,0,0,0,32-32V112A32,32,0,0,0,184,80Zm-24,0H128V56a8,8,0,0,1,16,0V80h16a16,16,0,0,1,16,16v16H160V112A32,32,0,0,0,128,80Z"></path></svg>
+                            <h3 class="text-xl font-bold text-fuchsia-700">Đẻ khó do phần mềm</h3>
+                            <p class="text-sm text-slate-500 mt-2">(Nhấn để xem chi tiết)</p>
+                        </div>
+                        <div class="flip-card-back">
+                           <h4 class="font-bold text-lg mb-2 text-fuchsia-700">U tiền đạo</h4>
+                            <p class="text-sm mb-3">Khối u xơ, u buồng trứng, hoặc thậm chí bàng quang đầy cản trở đường ra. Xử trí: Mổ lấy thai nếu u không di chuyển.</p>
+                             <h4 class="font-bold text-lg mb-2 text-fuchsia-700">Sẹo xơ Cổ tử cung</h4>
+                            <p class="text-sm mb-3">CTC không mở dù co tốt do sẹo cũ (khoét chóp, LEEP, đốt điện). Xử trí: Mổ lấy thai.</p>
+                            <h4 class="font-bold text-lg mb-2 text-fuchsia-700">Tầng sinh môn cứng</h4>
+                            <p class="text-sm mb-3">Ngôi không sổ được dù đã lọt thấp do TSM dày, cứng. Xử trí: Cắt tầng sinh môn (Episiotomy) một cách có chỉ định.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Complications -->
+        <section id="complications" class="mb-16 fade-in-section">
+            <h2 class="text-3xl font-bold mb-8 text-center gradient-text">PHẦN 4: BIẾN CHỨNG & TÌNH HUỐNG ĐẶC BIỆT</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                 <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front bg-red-100 border-red-500 border-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" class="text-red-600 mb-3" viewBox="0 0 256 256"><path d="M128,24a104,104,0,1,0,104,104A104.11,104.11,0,0,0,128,24Zm45.66,130.34a8,8,0,0,1-11.32,11.32L128,131.31l-34.34,34.35a8,8,0,0,1-11.32-11.32L116.69,120,82.34,85.66a8,8,0,0,1,11.32-11.32L128,108.69l34.34-34.35a8,8,0,0,1,11.32,11.32L139.31,120Z"></path></svg>
+                            <h3 class="text-2xl font-extrabold text-red-800">CẤP CỨU: Vỡ Tử Cung</h3>
+                            <p class="text-sm text-slate-600 mt-2">(Nhấn để xem chi tiết)</p>
+                        </div>
+                        <div class="flip-card-back">
+                             <h4 class="font-bold text-lg mb-2 text-red-700">Dấu hiệu</h4>
+                            <p class="text-sm mb-3"><strong>Suy thai cấp (nhịp chậm kéo dài)</strong> là dấu hiệu phổ biến và đáng tin cậy nhất. Các dấu hiệu khác: mất độ lọt của ngôi, mất cơn co, đau bụng dữ dội, chảy máu.</p>
+                             <h4 class="font-bold text-lg mb-2 text-red-700">Xử trí</h4>
+                            <p class="text-sm mb-3 font-semibold text-red-700">MỔ LẤY THAI CẤP CỨU TỐI KHẨN. Hồi sức mẹ, khâu lại tử cung hoặc cắt tử cung.</p>
+                             <h4 class="font-bold text-lg mb-2 text-red-700">Nguy cơ</h4>
+                            <p class="text-sm mb-3">Sẹo mổ cũ (đặc biệt sẹo dọc), chuyển dạ tắc nghẽn, tăng co oxytocin, TOLAC.</p>
+                        </div>
+                    </div>
+                </div>
+                 <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front bg-red-100 border-red-500 border-2">
+                             <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" class="text-red-600 mb-3" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.41,96.25-24,40A8,8,0,1,1,139,153l10.23-17H106.77l10.23,17a8,8,0,1,1-10.42,12.5l-24-40a8,8,0,0,1,10.42-12.5l15,25h39.9l15-25a8,8,0,0,1,10.42,12.5Z"></path></svg>
+                            <h3 class="text-2xl font-extrabold text-red-800">CẤP CỨU: Sa Dây Rốn</h3>
+                            <p class="text-sm text-slate-600 mt-2">(Nhấn để xem chi tiết)</p>
+                        </div>
+                        <div class="flip-card-back">
+                             <h4 class="font-bold text-lg mb-2 text-red-700">Dấu hiệu</h4>
+                            <p class="text-sm mb-3">Sờ thấy dây rốn trong âm đạo hoặc trước ngôi. Suy thai cấp trên monitoring (nhịp chậm, giảm biến đổi nặng) ngay sau vỡ ối.</p>
+                             <h4 class="font-bold text-lg mb-2 text-red-700">Xử trí</h4>
+                            <p class="text-sm mb-3 font-semibold text-red-700">GIẢM ÁP LỰC LÊN DÂY RỐN (dùng tay đẩy ngôi lên, tư thế mẹ đầu gối-ngực) & MỔ LẤY THAI TỐI KHẨN.</p>
+                             <h4 class="font-bold text-lg mb-2 text-red-700">Nguy cơ</h4>
+                            <p class="text-sm mb-3">Ngôi bất thường (vai, mông), ngôi cao chưa lọt, đa ối, bấm ối khi ngôi còn cao.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front bg-red-100 border-red-500 border-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" class="text-red-600 mb-3" viewBox="0 0 256 256"><path d="M149.22,158.78a8,8,0,0,1,0,11.31l-48,48a8,8,0,0,1-11.31-11.31L132.69,164H40a8,8,0,0,1,0-16h92.69L84.9,99.22a8,8,0,0,1,11.31-11.31l48,48A8,8,0,0,1,149.22,158.78ZM224,48H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16Z"></path></svg>
+                            <h3 class="text-xl font-bold text-red-700">CẤP CỨU: Lộn Tử Cung</h3>
+                            <p class="text-sm text-slate-600 mt-2">(Nhấn để xem chi tiết)</p>
+                        </div>
+                        <div class="flip-card-back">
+                             <h4 class="font-bold text-lg mb-2 text-red-700">Dấu hiệu</h4>
+                            <p class="text-sm mb-3">Đau dữ dội, sốc (do thần kinh và mất máu), khối mềm đỏ sẫm ở âm hộ, không sờ thấy đáy tử cung trên bụng.</p>
+                             <h4 class="font-bold text-lg mb-2 text-red-700">Xử trí</h4>
+                            <p class="text-sm mb-3 font-semibold text-red-700">1. Gọi giúp đỡ. <br>2. Đẩy ngược tử cung lại ngay (Thủ thuật Johnson). <br>3. Dùng thuốc giảm co (Terbutaline) nếu thất bại. <br>4. Sau khi đẩy thành công, dùng thuốc tăng co và kháng sinh.</p>
+                             <h4 class="font-bold text-lg mb-2 text-red-700">Nguy cơ</h4>
+                            <p class="text-sm mb-3">Kéo dây rốn quá mạnh, nhau bám đáy, đờ tử cung.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front bg-red-100 border-red-500 border-2">
+                           <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" class="text-red-600 mb-3" viewBox="0 0 256 256"><path d="M222.84,142.21,152,192H104l-11-22a8,8,0,0,0-14.08,0L68,192H40a8,8,0,0,0-6.84,12.21l72,120A8,8,0,0,0,112,232h32a8,8,0,0,0,6.84-12.21l-36-60,11-22,11,22a8,8,0,0,0,14.08,0l11-22,36,60A8,8,0,0,0,200,232h32a8,8,0,0,0,6.84-12.21ZM128,32a80,80,0,1,0,80,80A80.09,80.09,0,0,0,128,32Zm0,144a64,64,0,1,1,64-64A64.07,64.07,0,0,1,128,176Z"></path></svg>
+                            <h3 class="text-xl font-bold text-red-700">CẤP CỨU: Thuyên tắc mạch ối</h3>
+                            <p class="text-sm text-slate-600 mt-2">(Nhấn để xem chi tiết)</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4 class="font-bold text-lg mb-2 text-red-700">Dấu hiệu</h4>
+                            <p class="text-sm mb-3">Khởi phát đột ngột: suy hô hấp cấp, trụy tim mạch, co giật, mất ý thức. Theo sau là giai đoạn xuất huyết ồ ạt do DIC và đờ tử cung.</p>
+                             <h4 class="font-bold text-lg mb-2 text-red-700">Xử trí</h4>
+                            <p class="text-sm mb-3 font-semibold text-red-700">HỒI SỨC TÍCH CỰC (A-B-C-D: Airway, Breathing, Circulation, Delivery). Gọi code, hỗ trợ đa chuyên khoa, truyền máu và chế phẩm máu ồ ạt.</p>
+                             <h4 class="font-bold text-lg mb-2 text-red-700">Nguy cơ</h4>
+                            <p class="text-sm mb-3">Chuyển dạ nhanh/cường tính, thủ thuật sản khoa, đa ối, tuổi mẹ cao. Thường không thể dự đoán trước.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center py-6 bg-slate-800 text-slate-300">
+        <p><strong>Dữ liệu được biên soạn và tổng hợp bởi TEAMDRCAT dựa trên kiến thức chuẩn Y Hà Nội và các Hướng dẫn Y Khoa cập nhật.</strong></p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Smooth scrolling for navigation links
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.addEventListener('click', e => {
+                    e.preventDefault();
+                    const targetId = e.currentTarget.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Card flip functionality
+            const cards = document.querySelectorAll('.flip-card');
+            cards.forEach(card => {
+                card.addEventListener('click', () => {
+                    card.classList.toggle('is-flipped');
+                });
+            });
+
+            // On-scroll fade-in effect
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, {
+                threshold: 0.1 // Trigger when 10% of the element is visible
+            });
+
+            const sections = document.querySelectorAll('.fade-in-section');
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
+
